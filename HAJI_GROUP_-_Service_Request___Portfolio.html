@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAJI GROUP | Electrical, Solar, CCTV, Internet, Fire Safety</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn for smooth Kurdish/Arabic/English typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp technical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #050a14;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 168, 255, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(0, 119, 255, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        /* Neon Glow Effects matching Haji Group Logo */
+        .neon-logo-ring {
+            box-shadow: 0 0 25px rgba(0, 168, 255, 0.55), inset 0 0 20px rgba(0, 168, 255, 0.35);
+            border: 3px solid #00a8ff;
+            background: radial-gradient(circle at center, #0a1f3d 0%, #030712 85%);
+        }
+
+        .glass-card {
+            background: rgba(11, 20, 38, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 168, 255, 0.22);
+        }
+
+        .service-checkbox:checked + label {
+            background: rgba(0, 168, 255, 0.16);
+            border-color: #00a8ff;
+            box-shadow: 0 0 12px rgba(0, 168, 255, 0.25);
+        }
+
+        .service-checkbox:checked + label .check-icon {
+            background-color: #00a8ff;
+            border-color: #00a8ff;
+            color: #050a14;
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, #0084ff 0%, #00c6ff 100%);
+            box-shadow: 0 4px 20px rgba(0, 168, 255, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .neon-btn:hover {
+            box-shadow: 0 6px 28px rgba(0, 168, 255, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .tab-active {
+            background: rgba(0, 168, 255, 0.2);
+            border-color: #00a8ff;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+        }
+
+        .lang-active {
+            border-color: #00a8ff;
+            background: rgba(0, 168, 255, 0.18);
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.35);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050a14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00a8ff;
+        }
+
+        /* Smooth Accordion Transition */
+        .accordion-content {
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Language Switcher Bar (Top) -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-7" role="group" aria-label="Language Switcher">
+            <!-- Kurdish Button -->
+            <button type="button" onclick="setLanguage('ku')" id="btn-lang-ku" class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-sm font-semibold text-slate-200 hover:border-sky-500 transition-all">
+                <!-- Kurdistan Flag SVG -->
+                <svg class="w-6 h-4 rounded-sm shadow-sm flex-shrink-0" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="8" fill="#ED2024"/>
+                    <rect y="8" width="36" height="8" fill="#FFFFFF"/>
+                    <rect y="16" width="36" height="8" fill="#278E43"/>
+                    <circle cx="18" cy="12" r="3.6" fill="#FEBD11"/>
+                    <g fill="#FEBD11" transform="translate(18,12)">
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(30)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(60)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(90)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(120)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(150)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(180)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(210)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(240)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(270)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(300)"/>
+                        <path d="M0,-6.2 L0.8,-3.5 L-0.8,-3.5 Z" transform="rotate(330)"/>
+                    </g>
+                </svg>
+                <span>کوردی</span>
+            </button>
+
+            <!-- Arabic Button -->
+            <button type="button" onclick="setLanguage('ar')" id="btn-lang-ar" class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-sm font-semibold text-slate-200 hover:border-sky-500 transition-all">
+                <!-- Iraq Flag SVG -->
+                <svg class="w-6 h-4 rounded-sm shadow-sm flex-shrink-0" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="8" fill="#CE1126"/>
+                    <rect y="8" width="36" height="8" fill="#FFFFFF"/>
+                    <rect y="16" width="36" height="8" fill="#000000"/>
+                    <text x="18" y="14.2" text-anchor="middle" fill="#007A3D" font-size="6.2" font-weight="bold" font-family="Arial, sans-serif">الله أكبر</text>
+                </svg>
+                <span>عەرەبی</span>
+            </button>
+
+            <!-- English Button -->
+            <button type="button" onclick="setLanguage('en')" id="btn-lang-en" class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-sm font-semibold text-slate-200 hover:border-sky-500 transition-all">
+                <!-- UK Flag SVG -->
+                <svg class="w-6 h-4 rounded-sm shadow-sm flex-shrink-0" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="24" fill="#012169"/>
+                    <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" stroke-width="4"/>
+                    <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2"/>
+                    <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" stroke-width="6"/>
+                    <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="3.6"/>
+                </svg>
+                <span>English</span>
+            </button>
+        </div>
+
+        <!-- Circular Brand Header (Strictly Circular Logo Container) -->
+        <header class="flex flex-col items-center text-center mb-8">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden neon-logo-ring flex flex-col items-center justify-center relative mb-4 select-none">
+                <!-- User's Circular Logo Image with Clean Neon Fallback -->
+                <img src="image_b3ef54.jpg"
+                     alt="HAJI GROUP Logo"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                
+                <!-- Fallback Neon-Blue Circular HG Badge -->
+                <div style="display: none;" class="w-full h-full flex-col items-center justify-center relative">
+                    <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="#00a8ff" stroke-width="0.6" stroke-dasharray="4 3"/>
+                        <path d="M15 35 L30 35 L38 25" fill="none" stroke="#00e1ff" stroke-width="0.8"/>
+                        <path d="M85 35 L70 35 L62 25" fill="none" stroke="#00e1ff" stroke-width="0.8"/>
+                        <path d="M20 70 L35 70" fill="none" stroke="#00e1ff" stroke-width="0.8"/>
+                        <path d="M80 70 L65 70" fill="none" stroke="#00e1ff" stroke-width="0.8"/>
+                    </svg>
+                    <div class="flex items-center justify-center z-10 -mt-1">
+                        <span class="text-4xl sm:text-5xl font-black tracking-tighter text-sky-400 drop-shadow-[0_0_8px_rgba(0,168,255,0.8)]">H</span>
+                        <i class="fa-solid fa-bolt text-3xl sm:text-4xl text-cyan-300 mx-0.5 drop-shadow-[0_0_12px_rgba(0,225,255,0.95)]"></i>
+                        <span class="text-4xl sm:text-5xl font-black tracking-tighter text-sky-400 drop-shadow-[0_0_8px_rgba(0,168,255,0.8)]">G</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold tracking-widest text-white z-10 mt-0.5">HAJI GROUP</div>
+                    <div class="flex items-center gap-2 text-[10px] sm:text-xs text-sky-300 z-10 mt-2 opacity-90">
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-solar-panel"></i>
+                        <i class="fa-solid fa-video"></i>
+                        <i class="fa-solid fa-wifi"></i>
+                        <i class="fa-solid fa-fire-extinguisher"></i>
+                    </div>
+                </div>
+            </div>
+
+            <h1 id="ui-brand-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide">
+                HAJI GROUP
+            </h1>
+            <p id="ui-brand-subtitle" class="text-sky-300 text-sm sm:text-base mt-1 font-medium max-w-md">
+                دامەزراوەی حاجی گروپ لە ساڵی 1980ـەوە دامەزراوە و خزمەت دەکات
+            </p>
+        </header>
+
+        <!-- Main Navigation Tabs (Three Views) -->
+        <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+            <button type="button" onclick="switchTab('request')" id="tab-request" class="tab-active flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-slate-700 bg-slate-900/70 font-bold text-sm sm:text-base transition-all">
+                <i class="fa-solid fa-clipboard-list text-sky-400"></i>
+                <span id="ui-tab-request">داواکردنی خزمەتگوزاری</span>
+            </button>
+            <button type="button" onclick="switchTab('my-requests')" id="tab-my-requests" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-slate-700 bg-slate-900/70 font-bold text-sm sm:text-base text-slate-300 hover:border-sky-500/60 transition-all">
+                <i class="fa-solid fa-clock-rotate-left text-sky-400"></i>
+                <span id="ui-tab-my-requests">داواکارییەکانم</span>
+                <span id="requests-count-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-sky-500 text-slate-950 text-xs font-extrabold flex items-center justify-center">0</span>
+            </button>
+            <button type="button" onclick="switchTab('gallery')" id="tab-gallery" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-slate-700 bg-slate-900/70 font-bold text-sm sm:text-base text-slate-300 hover:border-sky-500/60 transition-all">
+                <i class="fa-solid fa-images text-sky-400"></i>
+                <span id="ui-tab-gallery">وێنەی کارەکانمان</span>
+            </button>
+        </nav>
+
+        <!-- ==================== VIEW 1: SERVICE REQUEST FORM ==================== -->
+        <section id="view-request" class="block">
+            <form id="service-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-6">
+                
+                <!-- Personal Information Card -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-2.5 mb-5 border-b border-slate-700/70 pb-3">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h2 id="ui-section-info" class="text-lg font-bold text-white">زانیارییەکانی داواکار</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="input-name" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                                <span id="ui-label-name">ناوی تەواو</span>
+                                <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="input-name" required
+                                class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                                placeholder="بۆ نموونە: ئەحمەد محەمەد">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="input-phone" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                                <span id="ui-label-phone">ژمارەی مۆبایل</span>
+                                <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="tel" id="input-phone" required dir="ltr"
+                                class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors text-start"
+                                placeholder="0750 000 0000">
+                        </div>
+                    </div>
+
+                    <!-- Strictly Required Google Maps Location -->
+                    <div class="mt-5 p-4 rounded-xl bg-sky-950/35 border border-sky-500/35">
+                        <label for="input-location" class="block text-sm font-bold text-sky-300 mb-1.5">
+                            <i class="fa-solid fa-location-dot me-1"></i>
+                            <span id="ui-label-location">لۆکەیشنی گۆگڵ ماپ (ناچارییە)</span>
+                            <span class="text-rose-400">*</span>
+                        </label>
+                        <p id="ui-location-hint" class="text-xs sm:text-sm text-slate-300 mb-3 leading-relaxed">
+                            تکایە لە گۆگل ماپ شوێنەکەت کۆپی بکە و لێرە داینێ
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="input-location" dir="ltr"
+                                class="flex-1 rounded-xl bg-slate-950/80 border border-sky-500/40 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm"
+                                placeholder="https://maps.google.com/...">
+                            
+                            <button type="button" onclick="getGPSLocation()" id="btn-gps"
+                                class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-all whitespace-nowrap shadow-lg shadow-sky-900/40">
+                                <i class="fa-solid fa-crosshairs" id="gps-icon"></i>
+                                <span id="ui-btn-gps">وەرگرتنی شوێن بە GPS</span>
+                            </button>
+                        </div>
+                        <p id="gps-status" class="text-xs mt-2 hidden"></p>
+                    </div>
+                </div>
+
+                <!-- Service Categories Card -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-2.5 mb-5 border-b border-slate-700/70 pb-3">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <h2 id="ui-section-services" class="text-lg font-bold text-white">بەشەکانی داواکردن</h2>
+                            <p id="ui-services-subtitle" class="text-xs text-slate-400">دەتوانیت زیاتر لە خزمەتگوزارییەک هەڵبژێریت</p>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Services Container -->
+                    <div id="services-container" class="space-y-6"></div>
+                </div>
+
+                <!-- Additional Notes Card -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <label for="input-notes" class="block text-sm font-bold text-slate-200 mb-2">
+                        <i class="fa-solid fa-pen-to-square text-sky-400 me-1"></i>
+                        <span id="ui-label-notes">تێبینی زیاتر (ئارەزوومەندانەیە)</span>
+                    </label>
+                    <textarea id="input-notes" rows="3"
+                        class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                        placeholder="ئەگەر وردەکاری زیاترت هەیە لێرە بینووسە..."></textarea>
+                </div>
+
+                <!-- Validation Alert Banner (Hidden by default) -->
+                <div id="validation-alert" class="hidden rounded-xl bg-rose-950/70 border border-rose-500/70 p-4 text-rose-200 text-sm font-semibold flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-400 text-lg mt-0.5"></i>
+                    <span id="validation-alert-text"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="neon-btn w-full py-4 rounded-2xl text-slate-950 font-black text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span id="ui-btn-submit">ناردنی داواکاری لە ڕێگەی وەتسئەپ</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ==================== VIEW 2: MY REQUESTS (LOCAL HISTORY) ==================== -->
+        <section id="view-my-requests" class="hidden">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400 text-lg">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h2 id="ui-myreq-title" class="text-xl font-bold text-white">داواکارییەکانم</h2>
+                        <p id="ui-myreq-subtitle" class="text-xs sm:text-sm text-slate-300">
+                            لیستی ئەو داواکارییانەی لەم ئامێرەوە ناردووتە لەگەڵ کات و بەروار
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="clearRequestHistory()" id="btn-clear-history" class="hidden items-center justify-center gap-2 px-4 py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 hover:bg-rose-900/60 text-rose-300 text-xs sm:text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span id="ui-btn-clear-history">سڕینەوەی مێژوو</span>
+                </button>
+            </div>
+
+            <!-- Saved Requests List Container -->
+            <div id="my-requests-container" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: OUR WORK GALLERY ==================== -->
+        <section id="view-gallery" class="hidden">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400 text-lg">
+                        <i class="fa-solid fa-photo-film"></i>
+                    </div>
+                    <div>
+                        <h2 id="ui-gallery-title" class="text-xl font-bold text-white">وێنەی کارەکانمان</h2>
+                        <p id="ui-gallery-subtitle" class="text-xs sm:text-sm text-slate-300">
+                            بەشێک هەڵبژێرە بۆ بینینی نموونەی کارە ئەنجامدراوەکانمان
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Expandable Accordion Sections -->
+            <div id="gallery-container" class="space-y-3.5"></div>
+        </section>
+
+        <!-- Footer Contact Section -->
+        <footer class="mt-10 pt-6 border-t border-slate-800/80 text-center">
+            <p id="ui-footer-title" class="text-sm font-bold text-slate-300 mb-4">پەیوەندی ڕاستەوخۆ بە HAJI GROUP</p>
+            <div class="flex flex-wrap justify-center gap-3 mb-5">
+                <a href="tel:07508163030" class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-white font-bold text-sm transition-all">
+                    <i class="fa-solid fa-phone text-sky-400"></i>
+                    <span dir="ltr">0750 816 3030</span>
+                </a>
+                <a href="https://wa.me/9647508163030" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/50 hover:bg-emerald-600/30 text-emerald-300 font-bold text-sm transition-all">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                    <span dir="ltr">0750 816 3030</span>
+                </a>
+            </div>
+            <p class="text-xs text-slate-500">© 2026 HAJI GROUP. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-sky-500/40 shadow-2xl">
+            <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-white text-center mb-2">داواکارییەکەت ئامادەیە!</h3>
+            <p id="modal-desc" class="text-sm text-slate-300 text-center mb-4">
+                ئێستا وەتسئەپ دەکرێتەوە، یان دەتوانیت پەیامەکە کۆپی بکەیت.
+            </p>
+            <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-700 text-xs text-slate-200 whitespace-pre-wrap max-h-48 overflow-y-auto mb-5" id="modal-message-preview"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="copyMessage()" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="ui-btn-copy">کۆپیکردنی پەیام</span>
+                </button>
+                <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span id="ui-btn-open-wa">کردنەوەی وەتسئەپ</span>
+                </a>
+            </div>
+            <button type="button" onclick="closeModal()" id="ui-btn-close" class="w-full mt-3 py-2 text-xs text-slate-400 hover:text-white transition-colors">
+                داخستن
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Current active language
+        let currentLang = 'ku';
+        let lastGeneratedMessage = '';
+        const STORAGE_KEY = 'haji_group_saved_requests';
+
+        // Comprehensive Trilingual Dictionary
+        const translations = {
+            ku: {
+                dir: 'rtl',
+                brandSubtitle: 'دامەزراوەی حاجی گروپ لە ساڵی 1980ـەوە دامەزراوە و خزمەت دەکات',
+                tabRequest: 'داواکردنی خزمەتگوزاری',
+                tabMyRequests: 'داواکارییەکانم',
+                tabGallery: 'وێنەی کارەکانمان',
+                myReqTitle: 'داواکارییەکانم',
+                myReqSubtitle: 'لیستی ئەو داواکارییانەی لەم ئامێرەوە ناردووتە لەگەڵ کات و بەروار',
+                btnClearHistory: 'سڕینەوەی مێژوو',
+                noRequestsTitle: 'هیچ داواکارییەکی پێشوو نییە',
+                noRequestsDesc: 'هەر کاتێک داواکارییەک بنێریت، لێرە بە کات و بەروارەوە پاشەکەوت دەبێت.',
+                labelSentAt: 'کاتی ناردن',
+                labelViewMap: 'کردنەوە لە گۆگڵ ماپ',
+                sectionInfo: 'زانیارییەکانی داواکار',
+                labelName: 'ناوی تەواو',
+                placeholderName: 'بۆ نموونە: ئەحمەد محەمەد',
+                labelPhone: 'ژمارەی مۆبایل',
+                placeholderPhone: '0750 000 0000',
+                labelLocation: 'لۆکەیشنی گۆگڵ ماپ (ناچارییە)',
+                locationHint: 'تکایە لە گۆگل ماپ شوێنەکەت کۆپی بکە و لێرە داینێ',
+                btnGps: 'وەرگرتنی شوێن بە GPS',
+                gpsLoading: 'لە وەرگرتنی شوێنەکەتدایە...',
+                gpsSuccess: 'شوێنەکەت بە سەرکەوتوویی وەرگیرا!',
+                gpsError: 'نەتوانرا GPS وەربگیرێت، تکایە لە گۆگڵ ماپ کۆپی بکە.',
+                sectionServices: 'بەشەکانی داواکردن',
+                servicesSubtitle: 'دەتوانیت زیاتر لە خزمەتگوزارییەک هەڵبژێریت',
+                labelNotes: 'تێبینی زیاتر (ئارەزوومەندانەیە)',
+                placeholderNotes: 'ئەگەر وردەکاری زیاترت هەیە لێرە بینووسە...',
+                btnSubmit: 'ناردنی داواکاری لە ڕێگەی وەتسئەپ',
+                galleryTitle: 'وێنەی کارەکانمان',
+                gallerySubtitle: 'بەشێک هەڵبژێرە بۆ بینینی نموونەی کارە ئەنجامدراوەکانمان',
+                footerTitle: 'پەیوەندی ڕاستەوخۆ بە HAJI GROUP',
+                errNamePhone: 'تکایە ناو و ژمارەی مۆبایلەکەت بە تەواوی بنووسە.',
+                errLocation: 'تکایە لۆکەیشنی گۆگڵ ماپ دابنێ! بەبێ لۆکەیشن ناتوانیت داواکاری بنێریت.',
+                errService: 'تکایە لانیکەم یەک خزمەتگوزاری هەڵبژێرە.',
+                modalTitle: 'داواکارییەکەت ئامادەیە!',
+                modalDesc: 'ئێستا وەتسئەپ دەکرێتەوە، یان دەتوانیت پەیامەکە کۆپی بکەیت.',
+                btnCopy: 'کۆپیکردنی پەیام',
+                btnCopied: 'کۆپی کرا!',
+                btnOpenWa: 'کردنەوەی وەتسئەپ',
+                btnClose: 'داخستن',
+                waHeader: 'داواکاری نوێ - HAJI GROUP',
+                waName: 'ناو',
+                waPhone: 'مۆبایل',
+                waLocation: 'لۆکەیشن (Google Maps)',
+                waServices: 'خزمەتگوزارییە داواکراوەکان',
+                waNotes: 'تێبینی',
+                photoLabel: 'وێنەی نموونەیی',
+                categories: [
+                    {
+                        id: 'electrical',
+                        title: 'کارەبایی',
+                        icon: 'fa-bolt',
+                        color: 'text-sky-400',
+                        items: [
+                            'سیستەمی کارەبایی سیمنس',
+                            'سیستەمی کارەبایی بۆڕی',
+                            'سیستەمی کارەبایی نیوە بۆڕی و سیمنس',
+                            'سیستەمی سمارت هۆم',
+                            'سیستەمی ئەرزی و بروسکە',
+                            'کێشەم هەیە لە کارەبایاتی شوێنەکەم'
+                        ]
+                    },
+                    {
+                        id: 'solar',
+                        title: 'وزەی خۆر',
+                        icon: 'fa-solar-panel',
+                        color: 'text-amber-400',
+                        items: [
+                            'دانانی سیستەمی وزەی خۆر',
+                            'بەستنی سیستەمی ئینڤێنتەر و پاتری',
+                            'کێشەم هەیە لە سیستەمی وزەی خۆرەکەم',
+                            'پاتری یان ئینڤێنتەرەکەم ئیش ناکات'
+                        ]
+                    },
+                    {
+                        id: 'cctv',
+                        title: 'کامیرا',
+                        icon: 'fa-video',
+                        color: 'text-cyan-400',
+                        items: [
+                            'دانانی کامیرا بە سیستەمی IP',
+                            'دانانی کامیرا بە سیستەمی Coc cell',
+                            'دانانی کامیرای Hi phone',
+                            'کامیراکانم ئیش ناکات'
+                        ]
+                    },
+                    {
+                        id: 'internet',
+                        title: 'ئینتەرنێت',
+                        icon: 'fa-wifi',
+                        color: 'text-indigo-400',
+                        items: [
+                            'دانانی سیستەمی ئینتەرنێت'
+                        ]
+                    },
+                    {
+                        id: 'fire',
+                        title: 'ئاگر کوژێنەوە',
+                        icon: 'fa-fire-extinguisher',
+                        color: 'text-rose-400',
+                        items: [
+                            'دانانی سیستەمی ئەلەرم و ئاگر',
+                            'سیستەمی ئەلەرم و ئاگر ئیش ناکات'
+                        ]
+                    }
+                ],
+                gallery: [
+                    { title: 'بەستانی کارەبا بەشی سەرەتا', icon: 'fa-screwdriver', tag: 'First Fix' },
+                    { title: 'بەستانی کارەبا بەشی دوایی', icon: 'fa-lightbulb', tag: 'Second Fix' },
+                    { title: 'بەستانی بۆردی کارەبا', icon: 'fa-microchip', tag: 'Control Panel' },
+                    { title: 'بەستانی پانێڵ و ئینڤێنتەر و پاتری', icon: 'fa-solar-panel', tag: 'Solar System' },
+                    { title: 'بەستانی کامیرا', icon: 'fa-video', tag: 'CCTV' },
+                    { title: 'بەستانی ئەلەرم و ئاگر', icon: 'fa-fire-extinguisher', tag: 'Fire Safety' }
+                ]
+            },
+            ar: {
+                dir: 'rtl',
+                brandSubtitle: 'تأسست مؤسسة حاجي جروب وتقدم خدماتها منذ عام 1980',
+                tabRequest: 'طلب خدمة',
+                tabMyRequests: 'طلباتي',
+                tabGallery: 'صور أعمالنا',
+                myReqTitle: 'طلباتي',
+                myReqSubtitle: 'قائمة الطلبات التي أرسلتها من هذا الجهاز مع التاريخ والوقت',
+                btnClearHistory: 'مسح السجل',
+                noRequestsTitle: 'لا توجد طلبات سابقة',
+                noRequestsDesc: 'عند إرسال أي طلب، سيتم حفظه هنا مع التاريخ والوقت.',
+                labelSentAt: 'وقت الإرسال',
+                labelViewMap: 'فتح في خرائط جوجل',
+                sectionInfo: 'معلومات صاحب الطلب',
+                labelName: 'الاسم الكامل',
+                placeholderName: 'مثال: أحمد محمد',
+                labelPhone: 'رقم الموبايل',
+                placeholderPhone: '0750 000 0000',
+                labelLocation: 'موقع خرائط جوجل (إجباري)',
+                locationHint: 'يرجى نسخ موقعك من خرائط جوجل ولصقه هنا',
+                btnGps: 'تحديد الموقع بـ GPS',
+                gpsLoading: 'جاري تحديد موقعك...',
+                gpsSuccess: 'تم تحديد الموقع بنجاح!',
+                gpsError: 'تعذر الحصول على الموقع، يرجى نسخه من خرائط جوجل.',
+                sectionServices: 'أقسام الطلب',
+                servicesSubtitle: 'يمكنك اختيار أكثر من خدمة',
+                labelNotes: 'ملاحظات إضافية (اختياري)',
+                placeholderNotes: 'إذا كان لديك تفاصيل إضافية اكتبها هنا...',
+                btnSubmit: 'إرسال الطلب عبر الواتساب',
+                galleryTitle: 'صور أعمالنا',
+                gallerySubtitle: 'اختر قسماً لمشاهدة نماذج من أعمالنا المنجزة',
+                footerTitle: 'تواصل مباشر مع HAJI GROUP',
+                errNamePhone: 'يرجى كتابة الاسم الكامل ورقم الموبايل.',
+                errLocation: 'يرجى وضع موقع خرائط جوجل! لا يمكن إرسال الطلب بدون موقع.',
+                errService: 'يرجى اختيار خدمة واحدة على الأقل.',
+                modalTitle: 'طلبك جاهز للإرسال!',
+                modalDesc: 'سيتم فتح الواتساب الآن، أو يمكنك نسخ نص الطلب.',
+                btnCopy: 'نسخ الرسالة',
+                btnCopied: 'تم النسخ!',
+                btnOpenWa: 'فتح الواتساب',
+                btnClose: 'إغلاق',
+                waHeader: 'طلب جديد - HAJI GROUP',
+                waName: 'الاسم',
+                waPhone: 'الموبايل',
+                waLocation: 'الموقع (Google Maps)',
+                waServices: 'الخدمات المطلوبة',
+                waNotes: 'ملاحظات',
+                photoLabel: 'صورة نموذجية',
+                categories: [
+                    {
+                        id: 'electrical',
+                        title: 'الكهرباء',
+                        icon: 'fa-bolt',
+                        color: 'text-sky-400',
+                        items: [
+                            'نظام كهربائي سيمنز',
+                            'نظام كهربائي أنابيب (بوري)',
+                            'نظام كهربائي نصف أنابيب وسيمنز',
+                            'نظام المنزل الذكي (Smart Home)',
+                            'نظام التأريض ومانعة الصواعق',
+                            'لدي مشكلة في كهرباء المكان'
+                        ]
+                    },
+                    {
+                        id: 'solar',
+                        title: 'الطاقة الشمسية',
+                        icon: 'fa-solar-panel',
+                        color: 'text-amber-400',
+                        items: [
+                            'تركيب نظام الطاقة الشمسية',
+                            'ربط نظام الإنفرتر والبطاريات',
+                            'لدي مشكلة في نظام الطاقة الشمسية',
+                            'البطارية أو الإنفرتر لا يعمل'
+                        ]
+                    },
+                    {
+                        id: 'cctv',
+                        title: 'كاميرات المراقبة',
+                        icon: 'fa-video',
+                        color: 'text-cyan-400',
+                        items: [
+                            'تركيب كاميرات بنظام IP',
+                            'تركيب كاميرات بنظام Coc cell',
+                            'تركيب كاميرات Hi phone',
+                            'الكاميرات لا تعمل'
+                        ]
+                    },
+                    {
+                        id: 'internet',
+                        title: 'الإنترنت',
+                        icon: 'fa-wifi',
+                        color: 'text-indigo-400',
+                        items: [
+                            'تركيب نظام الإنترنت'
+                        ]
+                    },
+                    {
+                        id: 'fire',
+                        title: 'إطفاء الحريق والإنذار',
+                        icon: 'fa-fire-extinguisher',
+                        color: 'text-rose-400',
+                        items: [
+                            'تركيب نظام الإنذار والحريق',
+                            'نظام الإنذار والحريق لا يعمل'
+                        ]
+                    }
+                ],
+                gallery: [
+                    { title: 'تأسيس الكهرباء - المرحلة الأولى', icon: 'fa-screwdriver', tag: 'First Fix' },
+                    { title: 'التشطيب الكهربائي - المرحلة النهائية', icon: 'fa-lightbulb', tag: 'Second Fix' },
+                    { title: 'ربط لوحات الكهرباء', icon: 'fa-microchip', tag: 'Control Panel' },
+                    { title: 'تركيب الألواح والإنفرتر والبطاريات', icon: 'fa-solar-panel', tag: 'Solar System' },
+                    { title: 'تركيب كاميرات المراقبة', icon: 'fa-video', tag: 'CCTV' },
+                    { title: 'تركيب نظام الإنذار والحريق', icon: 'fa-fire-extinguisher', tag: 'Fire Safety' }
+                ]
+            },
+            en: {
+                dir: 'ltr',
+                brandSubtitle: 'Haji Group Est. 1980 — Serving You With Excellence',
+                tabRequest: 'Request Service',
+                tabMyRequests: 'My Requests',
+                tabGallery: 'Our Work Photos',
+                myReqTitle: 'My Requests',
+                myReqSubtitle: 'History of service requests sent from this device with date & time',
+                btnClearHistory: 'Clear History',
+                noRequestsTitle: 'No saved requests yet',
+                noRequestsDesc: 'Whenever you submit a request, it will be saved here with its timestamp.',
+                labelSentAt: 'Sent At',
+                labelViewMap: 'Open in Google Maps',
+                sectionInfo: 'Customer Information',
+                labelName: 'Full Name',
+                placeholderName: 'e.g. Ahmed Mohammed',
+                labelPhone: 'Phone Number',
+                placeholderPhone: '0750 000 0000',
+                labelLocation: 'Google Maps Location (Required)',
+                locationHint: 'Please copy your location from Google Maps and paste it here',
+                btnGps: 'Get GPS Location',
+                gpsLoading: 'Fetching your GPS location...',
+                gpsSuccess: 'Location fetched successfully!',
+                gpsError: 'Could not get GPS. Please copy your link from Google Maps.',
+                sectionServices: 'Service Categories',
+                servicesSubtitle: 'You can select more than one service',
+                labelNotes: 'Additional Notes (Optional)',
+                placeholderNotes: 'Write any extra details here...',
+                btnSubmit: 'Send Request via WhatsApp',
+                galleryTitle: 'Our Work Gallery',
+                gallerySubtitle: 'Select a category to view samples of our completed projects',
+                footerTitle: 'Direct Contact with HAJI GROUP',
+                errNamePhone: 'Please enter your full name and phone number.',
+                errLocation: 'Google Maps location is required! You cannot submit without it.',
+                errService: 'Please select at least one service.',
+                modalTitle: 'Your Request is Ready!',
+                modalDesc: 'WhatsApp is opening now, or you can copy the message below.',
+                btnCopy: 'Copy Message',
+                btnCopied: 'Copied!',
+                btnOpenWa: 'Open WhatsApp',
+                btnClose: 'Close',
+                waHeader: 'New Service Request - HAJI GROUP',
+                waName: 'Name',
+                waPhone: 'Phone',
+                waLocation: 'Location (Google Maps)',
+                waServices: 'Selected Services',
+                waNotes: 'Notes',
+                photoLabel: 'Sample Photo',
+                categories: [
+                    {
+                        id: 'electrical',
+                        title: 'Electrical Services',
+                        icon: 'fa-bolt',
+                        color: 'text-sky-400',
+                        items: [
+                            'Siemens electrical system',
+                            'Conduit/Pipe electrical system',
+                            'Semi-pipe & Siemens system',
+                            'Smart Home system',
+                            'Earthing & lightning protection system',
+                            'I have an electrical issue'
+                        ]
+                    },
+                    {
+                        id: 'solar',
+                        title: 'Solar Energy',
+                        icon: 'fa-solar-panel',
+                        color: 'text-amber-400',
+                        items: [
+                            'Solar system installation',
+                            'Inverter & battery setup',
+                            'Solar system issue',
+                            'Battery or inverter not working'
+                        ]
+                    },
+                    {
+                        id: 'cctv',
+                        title: 'CCTV Cameras',
+                        icon: 'fa-video',
+                        color: 'text-cyan-400',
+                        items: [
+                            'IP camera installation',
+                            'Coc cell (Coaxial) camera installation',
+                            'Hi phone camera installation',
+                            'Cameras not working'
+                        ]
+                    },
+                    {
+                        id: 'internet',
+                        title: 'Internet',
+                        icon: 'fa-wifi',
+                        color: 'text-indigo-400',
+                        items: [
+                            'Internet system setup'
+                        ]
+                    },
+                    {
+                        id: 'fire',
+                        title: 'Fire Safety',
+                        icon: 'fa-fire-extinguisher',
+                        color: 'text-rose-400',
+                        items: [
+                            'Fire alarm system installation',
+                            'Fire alarm not working'
+                        ]
+                    }
+                ],
+                gallery: [
+                    { title: 'Electrical First Fix', icon: 'fa-screwdriver', tag: 'First Fix' },
+                    { title: 'Electrical Second Fix', icon: 'fa-lightbulb', tag: 'Second Fix' },
+                    { title: 'Electrical Control Panel', icon: 'fa-microchip', tag: 'Control Panel' },
+                    { title: 'Solar Panels, Inverter & Battery', icon: 'fa-solar-panel', tag: 'Solar System' },
+                    { title: 'CCTV Camera Installation', icon: 'fa-video', tag: 'CCTV' },
+                    { title: 'Fire Alarm Installation', icon: 'fa-fire-extinguisher', tag: 'Fire Safety' }
+                ]
+            }
+        };
+
+        // Switch Language & Update All UI Text
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = t.dir;
+
+            // Update active language button style
+            ['ku', 'ar', 'en'].forEach(code => {
+                const btn = document.getElementById(`btn-lang-${code}`);
+                if (code === lang) {
+                    btn.classList.add('lang-active', 'text-white');
+                } else {
+                    btn.classList.remove('lang-active', 'text-white');
+                }
+            });
+
+            // Static text updates
+            document.getElementById('ui-brand-subtitle').textContent = t.brandSubtitle;
+            document.getElementById('ui-tab-request').textContent = t.tabRequest;
+            document.getElementById('ui-tab-my-requests').textContent = t.tabMyRequests;
+            document.getElementById('ui-tab-gallery').textContent = t.tabGallery;
+            document.getElementById('ui-myreq-title').textContent = t.myReqTitle;
+            document.getElementById('ui-myreq-subtitle').textContent = t.myReqSubtitle;
+            document.getElementById('ui-btn-clear-history').textContent = t.btnClearHistory;
+            document.getElementById('ui-section-info').textContent = t.sectionInfo;
+            document.getElementById('ui-label-name').textContent = t.labelName;
+            document.getElementById('input-name').placeholder = t.placeholderName;
+            document.getElementById('ui-label-phone').textContent = t.labelPhone;
+            document.getElementById('input-phone').placeholder = t.placeholderPhone;
+            document.getElementById('ui-label-location').textContent = t.labelLocation;
+            document.getElementById('ui-location-hint').textContent = t.locationHint;
+            document.getElementById('ui-btn-gps').textContent = t.btnGps;
+            document.getElementById('ui-section-services').textContent = t.sectionServices;
+            document.getElementById('ui-services-subtitle').textContent = t.servicesSubtitle;
+            document.getElementById('ui-label-notes').textContent = t.labelNotes;
+            document.getElementById('input-notes').placeholder = t.placeholderNotes;
+            document.getElementById('ui-btn-submit').textContent = t.btnSubmit;
+            document.getElementById('ui-gallery-title').textContent = t.galleryTitle;
+            document.getElementById('ui-gallery-subtitle').textContent = t.gallerySubtitle;
+            document.getElementById('ui-footer-title').textContent = t.footerTitle;
+            document.getElementById('modal-title').textContent = t.modalTitle;
+            document.getElementById('modal-desc').textContent = t.modalDesc;
+            document.getElementById('ui-btn-copy').textContent = t.btnCopy;
+            document.getElementById('ui-btn-open-wa').textContent = t.btnOpenWa;
+            document.getElementById('ui-btn-close').textContent = t.btnClose;
+
+            // Hide any previous validation alert
+            document.getElementById('validation-alert').classList.add('hidden');
+
+            renderServices();
+            renderMyRequests();
+            renderGallery();
+        }
+        // Switch between Request Form, My Requests & Gallery Tabs
+        function switchTab(tab) {
+            const views = {
+                request: document.getElementById('view-request'),
+                'my-requests': document.getElementById('view-my-requests'),
+                gallery: document.getElementById('view-gallery')
+            };
+            const tabs = {
+                request: document.getElementById('tab-request'),
+                'my-requests': document.getElementById('tab-my-requests'),
+                gallery: document.getElementById('tab-gallery')
+            };
+
+            Object.keys(views).forEach(key => {
+                if (key === tab) {
+                    views[key].classList.remove('hidden');
+                    tabs[key].classList.add('tab-active', 'text-white');
+                    tabs[key].classList.remove('text-slate-300');
+                } else {
+                    views[key].classList.add('hidden');
+                    tabs[key].classList.remove('tab-active', 'text-white');
+                    tabs[key].classList.add('text-slate-300');
+                }
+            });
+
+            if (tab === 'my-requests') {
+                renderMyRequests();
+            }
+        }
+
+        // Helper: Format Timestamp as YYYY-MM-DD HH:MM
+        function formatTimestamp(date) {
+            const pad = n => String(n).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        }
+
+        // Load Saved Requests from localStorage
+        function getSavedRequests() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // Save New Request into localStorage
+        function saveRequestToHistory(entry) {
+            const list = getSavedRequests();
+            list.unshift(entry);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+            updateRequestsBadge();
+            renderMyRequests();
+        }
+
+        // Update Tab Count Badge
+        function updateRequestsBadge() {
+            const count = getSavedRequests().length;
+            const badge = document.getElementById('requests-count-badge');
+            if (!badge) return;
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        // Clear Local History
+        function clearRequestHistory() {
+            localStorage.removeItem(STORAGE_KEY);
+            updateRequestsBadge();
+            renderMyRequests();
+        }
+
+        // Render Saved Requests Cards in "My Requests" Tab
+        function renderMyRequests() {
+            const container = document.getElementById('my-requests-container');
+            const clearBtn = document.getElementById('btn-clear-history');
+            const t = translations[currentLang];
+            if (!container) return;
+
+            const list = getSavedRequests();
+            updateRequestsBadge();
+
+            if (list.length === 0) {
+                if (clearBtn) {
+                    clearBtn.classList.add('hidden');
+                    clearBtn.classList.remove('flex');
+                }
+                container.innerHTML = `
+                    <div class="glass-card rounded-2xl p-8 text-center border border-slate-700/70">
+                        <div class="w-14 h-14 rounded-full bg-slate-800/80 text-sky-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-regular fa-folder-open"></i>
+                        </div>
+                        <h3 class="text-white font-bold text-base mb-1">${t.noRequestsTitle}</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm">${t.noRequestsDesc}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (clearBtn) {
+                clearBtn.classList.remove('hidden');
+                clearBtn.classList.add('flex');
+            }
+
+            container.innerHTML = list.map(req => `
+                <div class="glass-card rounded-2xl p-5 border border-sky-500/25 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-sky-300" dir="ltr">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>${req.timestamp}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold uppercase">
+                            ${req.lang || 'ku'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mb-3">
+                        <div class="text-slate-200"><i class="fa-solid fa-user text-sky-400 me-1.5"></i><strong>${t.waName}:</strong> ${req.name}</div>
+                        <div class="text-slate-200" dir="ltr"><i class="fa-solid fa-phone text-sky-400 me-1.5"></i><strong>${t.waPhone}:</strong> ${req.phone}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="text-xs font-bold text-slate-400 mb-1.5">${t.waServices}:</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${(req.services || []).map(s => `
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 text-xs">${s}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    ${req.notes ? `<div class="text-xs text-slate-300 bg-slate-950/60 rounded-lg p-2.5 border border-slate-800 mb-3"><strong>${t.waNotes}:</strong> ${req.notes}</div>` : ''}
+
+                    <a href="${req.location}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 text-sky-300 text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>${t.labelViewMap}</span>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Render 6 Expandable Work Gallery Accordion Sections
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            const t = translations[currentLang];
+            let html = '';
+
+            t.gallery.forEach((section, idx) => {
+                const isOpen = idx === 0;
+                html += `
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/80">
+                        <button type="button" onclick="toggleAccordion(${idx})" class="w-full flex items-center justify-between p-4 sm:p-5 text-start hover:bg-sky-500/5 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                                    <i class="fa-solid ${section.icon}"></i>
+                                </div>
+                                <span class="font-bold text-white text-sm sm:text-base">${section.title}</span>
+                            </div>
+                            <i id="acc-icon-${idx}" class="fa-solid fa-chevron-down text-sky-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}"></i>
+                        </button>
+                        <div id="acc-content-${idx}" class="accordion-content px-4 sm:px-5 ${isOpen ? 'pb-5' : ''}" style="max-height: ${isOpen ? '600px' : '0px'}; opacity: ${isOpen ? '1' : '0'};">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80">
+                                ${[1, 2, 3].map(num => `
+                                    <div class="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/70 group">
+                                        <img src="https://placehold.co/600x400/0a1f3d/38bdf8?text=${encodeURIComponent(section.tag + ' #' + num)}"
+                                             alt="${section.title} ${num}"
+                                             class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+                                             onerror="this.src='https://placehold.co/600x400/0a1f3d/00a8ff?text=HAJI+GROUP'">
+                                        <div class="p-2.5 text-xs text-slate-300 flex items-center justify-between">
+                                            <span>${section.title}</span>
+                                            <span class="text-sky-400 font-semibold">${t.photoLabel} ${num}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Toggle Accordion Item
+        function toggleAccordion(idx) {
+            const content = document.getElementById(`acc-content-${idx}`);
+            const icon = document.getElementById(`acc-icon-${idx}`);
+            const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+
+            if (isOpen) {
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                content.classList.remove('pb-5');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = '700px';
+                content.style.opacity = '1';
+                content.classList.add('pb-5');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Switch between Request Form & Gallery Tabs
+        function switchTab(tab) {
+            const viewReq = document.getElementById('view-request');
+            const viewGal = document.getElementById('view-gallery');
+            const tabReq = document.getElementById('tab-request');
+            const tabGal = document.getElementById('tab-gallery');
+
+            if (tab === 'request') {
+                viewReq.classList.remove('hidden');
+                viewGal.classList.add('hidden');
+                tabReq.classList.add('tab-active', 'text-white');
+                tabReq.classList.remove('text-slate-300');
+                tabGal.classList.remove('tab-active', 'text-white');
+                tabGal.classList.add('text-slate-300');
+            } else {
+                viewReq.classList.add('hidden');
+                viewGal.classList.remove('hidden');
+                tabGal.classList.add('tab-active', 'text-white');
+                tabGal.classList.remove('text-slate-300');
+                tabReq.classList.remove('tab-active', 'text-white');
+                tabReq.classList.add('text-slate-300');
+            }
+        }
+
+        // Browser GPS Location Fetcher
+        function getGPSLocation() {
+            const status = document.getElementById('gps-status');
+            const input = document.getElementById('input-location');
+            const icon = document.getElementById('gps-icon');
+            const t = translations[currentLang];
+
+            status.classList.remove('hidden', 'text-emerald-400', 'text-rose-400', 'text-sky-300');
+
+            if (!navigator.geolocation) {
+                status.textContent = t.gpsError;
+                status.classList.add('text-rose-400');
+                return;
+            }
+
+            status.textContent = t.gpsLoading;
+            status.classList.add('text-sky-300');
+            icon.className = 'fa-solid fa-spinner fa-spin';
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    input.value = `https://www.google.com/maps?q=${lat},${lng}`;
+                    status.textContent = t.gpsSuccess;
+                    status.classList.remove('text-sky-300');
+                    status.classList.add('text-emerald-400');
+                    icon.className = 'fa-solid fa-check';
+                    document.getElementById('validation-alert').classList.add('hidden');
+                },
+                () => {
+                    status.textContent = t.gpsError;
+                    status.classList.remove('text-sky-300');
+                    status.classList.add('text-rose-400');
+                    icon.className = 'fa-solid fa-crosshairs';
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+
+        // Form Submission & Validation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const alertBox = document.getElementById('validation-alert');
+            const alertText = document.getElementById('validation-alert-text');
+
+            const name = document.getElementById('input-name').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const location = document.getElementById('input-location').value.trim();
+            const notes = document.getElementById('input-notes').value.trim();
+            const checkedServices = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(el => el.value);
+
+            // Validate Name & Phone
+            if (!name || !phone) {
+                alertText.textContent = t.errNamePhone;
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            // STRICT Validation: Location MUST NOT be empty
+            if (!location) {
+                alertText.textContent = t.errLocation;
+                alertBox.classList.remove('hidden');
+                document.getElementById('input-location').focus();
+                return;
+            }
+
+            // Validate at least 1 selected service
+            if (checkedServices.length === 0) {
+                alertText.textContent = t.errService;
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+
+            const now = new Date();
+            const timestamp = formatTimestamp(now);
+
+            // Save request into localStorage for "My Requests" tab
+            saveRequestToHistory({
+                id: now.getTime(),
+                timestamp,
+                lang: currentLang,
+                name,
+                phone,
+                location,
+                services: checkedServices,
+                notes
+            });
+
+            // Build structured message strictly in the SELECTED LANGUAGE
+            const messageLines = [
+                `⚡ *${t.waHeader}* ⚡`,
+                `━━━━━━━━━━━━━━━━━━`,
+                `🕒 *${t.labelSentAt}:* ${timestamp}`,
+                `👤 *${t.waName}:* ${name}`,
+                `📱 *${t.waPhone}:* ${phone}`,
+                `📍 *${t.waLocation}:*\n${location}`,
+                ``,
+                `🛠️ *${t.waServices}:*`,
+                ...checkedServices.map(s => `• ${s}`)
+            ];
+
+            if (notes) {
+                messageLines.push(``, `📝 *${t.waNotes}:* ${notes}`);
+            }
+
+            lastGeneratedMessage = messageLines.join('\n');
+            const waUrl = `https://wa.me/9647508163030?text=${encodeURIComponent(lastGeneratedMessage)}`;
+
+            // Show Confirmation Modal
+            document.getElementById('modal-message-preview').textContent = lastGeneratedMessage;
+            document.getElementById('modal-wa-link').href = waUrl;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Open WhatsApp
+            window.open(waUrl, '_blank');
+        }
+
+        // Copy message using execCommand for iframe compatibility
+        function copyMessage() {
+            const t = translations[currentLang];
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedMessage;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const copyBtnText = document.getElementById('ui-btn-copy');
+            copyBtnText.textContent = t.btnCopied;
+            setTimeout(() => {
+                copyBtnText.textContent = t.btnCopy;
+            }, 2000);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize App in Kurdish (Default)
+        window.onload = function () {
+            setLanguage('ku');
+            updateRequestsBadge();
+        };
+    </script>
+</body>
+</html>
