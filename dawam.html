@@ -6,7 +6,7 @@
 <button id="start">تۆمارکردن و ناردن</button></section>
 <section class="c"><h2>٢. کۆتایی دەوام</h2><div id="open"></div></section>
 <section class="c"><h2>لیستی ڕۆژەکان</h2><div id="list"></div></section>
-<a id="wa" hidden target="_blank" rel="noopener" style="position:sticky;bottom:10px;display:block;text-align:center;margin-top:12px;padding:12px;border-radius:10px;background:#25d366;color:#021018;font-weight:bold">کردنەوەی وەتس ئەپ و ناردن</a><p style="text-align:center;opacity:.6">Google Sheet ✓</p></main><script>
+<p id="st" style="text-align:center;font-weight:bold"></p><a id="wa" hidden target="_blank" rel="noopener" style="position:sticky;bottom:10px;display:block;text-align:center;margin-top:12px;padding:12px;border-radius:10px;background:#25d366;color:#021018;font-weight:bold">کردنەوەی وەتس ئەپ و ناردن</a><p style="text-align:center;opacity:.6">Google Sheet ✓ 2</p></main><script>
 const $=i=>document.getElementById(i),K="hajiTime",p=n=>String(n).padStart(2,"0");
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 const now=()=>{const d=new Date();return p(d.getHours())+":"+p(d.getMinutes())};
@@ -16,8 +16,8 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=v=>Math.round(v).toLocaleString("en-US")+" دینار";
 function calc(r,end){const m=t=>{const[a,b]=t.split(":");return a*60+ +b};let x=m(end)-m(r.s);if(x<0)x+=1440;return{x,h:Math.floor(x/60)+" کاتژمێر و "+x%60+" خولەک",hour:r.w/8,ot:Math.max(0,x-480),total:r.w/8*(Math.min(x,480)+1.5*Math.max(0,x-480))/60}}
 function lines(r){const a=["*HAJI GROUP - دەوام*","بەروار: "+r.d,"ناو: "+r.n,"دەستپێک: "+r.s,"پارەی ڕۆژانە: "+money(r.w)];if(r.e){const c=calc(r,r.e);a.push("کۆتایی: "+r.e,"کۆی کاتی دەوام: "+c.h,"پارەی هەر کاتژمێرێک: "+money(c.hour),...(c.ot?["کاتی زیادە (×١.٥): "+Math.floor(c.ot/60)+" کاتژمێر و "+c.ot%60+" خولەک"]:[]),"*کۆی پارەی ڕۆژ: "+money(c.total)+"*")}return a}
-const sheet=r=>{if(!r.id){r.id="r"+Date.now()+Math.floor(Math.random()*1e4);save()}const c=r.e?calc(r,r.e):null;fetch("https://script.google.com/macros/s/AKfycbzVXjNcxj62g2NKnenQcUjyn1oTI8xjBf_l6EydZ8LJy4pMLkpZq9jywpPUvHSSfn0M/exec",{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({id:r.id,d:r.d,n:r.n,s:r.s,e:r.e||"",w:r.w,hours:c?+(c.x/60).toFixed(2):"",total:c?Math.round(c.total):""})}).catch(()=>alert("نەگەیشتە خشتەکە، ئینتەرنێت بپشکنە و «دووبارە ناردن» دابگرە"))};
-const send=r=>{sheet(r);const u="https://wa.me/9647508163030?text="+encodeURIComponent(lines(r).join("\n"));$("wa").href=u;$("wa").hidden=false;location.href=u};
+const sheet=r=>{$("st").textContent="دەنێردرێت بۆ خشتە...";if(!r.id){r.id="r"+Date.now()+Math.floor(Math.random()*1e4);save()}const c=r.e?calc(r,r.e):null;return fetch("https://script.google.com/macros/s/AKfycbzVXjNcxj62g2NKnenQcUjyn1oTI8xjBf_l6EydZ8LJy4pMLkpZq9jywpPUvHSSfn0M/exec",{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({id:r.id,d:r.d,n:r.n,s:r.s,e:r.e||"",w:r.w,hours:c?+(c.x/60).toFixed(2):"",total:c?Math.round(c.total):""})}).then(()=>{$("st").textContent="نێردرا ✓"}).catch(()=>alert("نەگەیشتە خشتەکە، ئینتەرنێت بپشکنە و «دووبارە ناردن» دابگرە"))};
+const send=async r=>{const job=sheet(r);const u="https://wa.me/9647508163030?text="+encodeURIComponent(lines(r).join("\n"));$("wa").href=u;$("wa").hidden=false;await Promise.race([job,new Promise(f=>setTimeout(f,7000))]);location.href=u};
 function draw(){
 $("open").innerHTML=all.map((r,i)=>r.e?"":`<p><b>${esc(r.n)}</b> · ${r.d} · ${r.s}</p><label>کاتی کۆتایی<input type="time" id="e${i}" value="${now()}" oninput="pre(${i})"></label><p id="p${i}"></p><button onclick="finish(${i})">کۆتایی هێنان و ناردن</button>`).join("")||"هیچ دەوامێکی کراوە نییە.";
 all.forEach((r,i)=>r.e||pre(i));
